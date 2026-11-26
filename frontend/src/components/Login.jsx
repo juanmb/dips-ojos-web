@@ -33,21 +33,7 @@ export function Login() {
     >
       <div class="card w-96 bg-base-100/80 backdrop-blur-sm shadow-xl">
         <div class="card-body">
-          <div class="flex justify-center mb-2">
-            <a
-              href="https://www.observatoriomontedeva.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="/logo.jpg"
-                alt="Dips OjOs"
-                title="Jose Ramón Vidal (1947-2025)"
-                class="w-24 h-24 rounded-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-              />
-            </a>
-          </div>
-          <h2 class="card-title justify-center text-2xl">{t('login.title')}</h2>
+          <h2 class="card-title justify-center text-4xl mt-2">{t('login.title')}</h2>
           <p class="text-center text-sm opacity-70 mb-4">{t('login.subtitle')}</p>
 
           {/* Language selector */}
