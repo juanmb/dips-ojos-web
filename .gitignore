@@ -11,6 +11,7 @@ frontend/dist/
 # Go
 backend/emoons-web
 backend/tmp/
+/tmp/
 backend/.air.toml
 
 # Data and generated files
