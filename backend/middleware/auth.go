@@ -3,7 +3,6 @@ package middleware
 import (
 	"emoons-web/models"
 	"net/http"
-	"os"
 	"strings"
 	"time"
 
@@ -13,11 +12,7 @@ import (
 
 var jwtSecret []byte
 
-func init() {
-	secret := os.Getenv("JWT_SECRET")
-	if secret == "" {
-		secret = "dev-secret-change-in-production"
-	}
+func SetJWTSecret(secret string) {
 	jwtSecret = []byte(secret)
 }
 

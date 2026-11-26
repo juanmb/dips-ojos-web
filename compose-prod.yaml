@@ -16,9 +16,9 @@ services:
       - TRANSITS_CSV_PATH=/plots/transits.csv
       - CURVES_CSV_PATH=/plots/curves.csv
       - PLOTS_DIR=/plots
-      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET is required}
       - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?ADMIN_PASSWORD is required}
     restart: unless-stopped
 
     labels:

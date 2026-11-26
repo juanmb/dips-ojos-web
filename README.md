@@ -115,8 +115,8 @@ make dev-frontend
 ### Environment Variables
 
 - `ADMIN_USERNAME`: Admin user name (default: `admin`)
-- `ADMIN_PASSWORD`: Admin user password (default: `admin`)
-- `JWT_SECRET`: Secret key for JWT tokens
+- `ADMIN_PASSWORD`: Admin user password (dev default: `admin`; required when `GIN_MODE=release`)
+- `JWT_SECRET`: Secret key for JWT tokens (dev default is insecure; required when `GIN_MODE=release`)
 - `PORT`: Server port (default: `8080`)
 - `DATABASE_PATH`: SQLite database path (default: `../db/transit_analysis.db`)
 - `TRANSITS_CSV_PATH`: Transits CSV (default: `../plots/transits.csv`)

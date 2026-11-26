@@ -5,6 +5,7 @@ import (
 	"emoons-web/handlers"
 	"emoons-web/middleware"
 	"emoons-web/models"
+	"errors"
 	"log"
 	"net/http"
 	"os"
@@ -21,6 +22,34 @@ func getEnv(key, defaultValue string) string {
 	return defaultValue
 }
 
+const (
+	devJWTSecret     = "dev-secret-change-in-production"
+	devAdminPassword = "admin"
+)
+
+// Placeholder values published in this public repo; unusable as real secrets.
+var publicPlaceholders = map[string]bool{
+	devJWTSecret:              true,
+	devAdminPassword:          true,
+	"dev-secret-change-me":    true,
+	"change-me-in-production": true,
+	"your-secret-key":         true,
+	"your-secure-password":    true,
+}
+
+func validateSecrets(prod bool, jwtSecret, adminPassword string) error {
+	if !prod {
+		return nil
+	}
+	if jwtSecret == "" || adminPassword == "" {
+		return errors.New("JWT_SECRET and ADMIN_PASSWORD must be set in release mode (GIN_MODE=release)")
+	}
+	if publicPlaceholders[jwtSecret] || publicPlaceholders[adminPassword] {
+		return errors.New("JWT_SECRET and ADMIN_PASSWORD must not use the placeholder values from this repo")
+	}
+	return nil
+}
+
 func main() {
 	// Configuration
 	dbPath := getEnv("DATABASE_PATH", "../db/transit_analysis.db")
@@ -29,7 +58,21 @@ func main() {
 	frontendDir := getEnv("FRONTEND_DIR", "")
 	port := getEnv("PORT", "8080")
 	adminUsername := getEnv("ADMIN_USERNAME", "admin")
-	adminPassword := getEnv("ADMIN_PASSWORD", "admin")
+	adminPassword := os.Getenv("ADMIN_PASSWORD")
+	jwtSecret := os.Getenv("JWT_SECRET")
+
+	if err := validateSecrets(gin.Mode() == gin.ReleaseMode, jwtSecret, adminPassword); err != nil {
+		log.Fatalf("Refusing to start: %v", err)
+	}
+	if jwtSecret == "" {
+		log.Printf("WARNING: JWT_SECRET not set, using insecure development default")
+		jwtSecret = devJWTSecret
+	}
+	if adminPassword == "" {
+		log.Printf("WARNING: ADMIN_PASSWORD not set, using insecure development default %q", devAdminPassword)
+		adminPassword = devAdminPassword
+	}
+	middleware.SetJWTSecret(jwtSecret)
 
 	// Connect to database
 	if err := db.Connect(dbPath); err != nil {
