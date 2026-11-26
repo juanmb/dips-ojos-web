@@ -1,3 +1,9 @@
+# Secrets and local files
+.env
+.env.*
+tmp/
+*.db
+
 # Git
 .git/
 .gitignore
@@ -15,7 +21,7 @@ __pycache__/
 .uv/
 
 # Node
-node_modules/
+**/node_modules/
 frontend/dist/
 
 # Go build artifacts
